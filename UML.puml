@@ -2,19 +2,24 @@
 skinparam classAttributeIconSize 0
 
 package app {
-  class Main
+  class Main {
+    + main(args: String[]): void
+  }
 }
 
 package service {
   class ParkingService {
     - parkingSpots: List<ParkingSpot>
     - tickets: List<Ticket>
-    - occupiedSpotNumbers: Set<Integer>
-    - activeTickets: Map<String, Ticket>
+    - fileRepository: FileRepository
     - pricingStrategy: PricingStrategy
+
+    + ParkingService()
     + addParkingSpot(spot: ParkingSpot): void
     + parkVehicle(vehicle: Vehicle): Ticket
     + removeVehicle(plateNumber: String): double
+    + getParkingSpots(): List<ParkingSpot>
+    + getTickets(): List<Ticket>
     + countOccupiedSpots(): long
     + getAllVehicles(): List<Vehicle>
     + getAvailableSpots(): List<ParkingSpot>
@@ -29,10 +34,12 @@ package model {
     + getHourlyRate(): double
     + calculateFee(exitTime: LocalDateTime): double
   }
+
   class Car
   class ElectricCar
   class Bike
   class Bus
+
   abstract class ParkingSpot {
     - spotNumber: int
     - parkedVehicle: Vehicle
@@ -41,12 +48,15 @@ package model {
     + removeVehicle(): Vehicle
     + canFit(vehicle: Vehicle): boolean
   }
+
   class Compact
   class Large
   class Ticket
+
   interface Identifiable
   interface Billable
   interface PricingStrategy
+
   class HourlyPricingStrategy
 }
 
@@ -64,18 +74,25 @@ Vehicle <|-- Car
 Car <|-- ElectricCar
 Vehicle <|-- Bike
 Vehicle <|-- Bus
+
 ParkingSpot <|-- Compact
 ParkingSpot <|-- Large
+
 Identifiable <|.. Vehicle
 Billable <|.. Vehicle
 PricingStrategy <|.. HourlyPricingStrategy
+
 ParkingService --> ParkingSpot
 ParkingService --> Ticket
 ParkingService --> FileRepository
 ParkingService --> PricingStrategy
+
 Ticket --> Vehicle
 Ticket --> ParkingSpot
+
 Main --> ParkingService
+
 ParkingService ..> ParkingFullException
 ParkingService ..> InvalidVehicleException
+
 @enduml
