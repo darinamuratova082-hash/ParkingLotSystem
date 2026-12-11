@@ -1,0 +1,10 @@
+# Compiled Java files
+out/
+*.class
+
+# IDE files
+.idea/
+*.iml
+
+# Runtime data
+parking_data.txt
